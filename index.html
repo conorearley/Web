@@ -1,66 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bulk‑Style Store</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solstice Retreats</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="logo">YourLogo</div>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="logo">
+        <img src="img/logo (2).png" alt="Site Logo">
+        <!-- Replace images/logo.png with the actual path to your logo file -->
+    </div>
+
     <nav class="main-nav">
-      <ul>
-        <li><a href="#">Protein</a></li>
-        <li><a href="#">Vegan</a></li>
-        <li><a href="#">Nutrition</a></li>
-      </ul>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Products</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
     </nav>
+
     <div class="header-icons">
-      <input type="search" placeholder="Search products..." />
-      <button id="cartBtn">Cart</button>
+        <button id="cart-btn" class="cart-icon">
+            <img src="img/cart.png" alt="Cart">
+        </button>
     </div>
-  </header>
+</header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Promo Title Here</h1>
-      <p>Up to 50% off</p>
-      <a href="#" class="btn">Shop Now</a>
+
+<!-- HERO SECTION -->
+<section class="hero-slider">
+    <div class="slide" style="background-image: url('img/sauna_background2.jpg');"></div>
+    <div class="slide" style="background-image: url('img/sauan_background3.jpg');"></div>
+    <div class="slide" style="background-image: url('img/sauan_background1.jpg');"></div>
+    <div class="slide" style="background-image: url('img/sauna_background4.jpg');"></div>
+    <div class="slide" style="background-image: url('img/sauna_background5.jpg');"></div>
+
+
+    <div class="hero-text">
+        <h1>Solstice Retreats</h1>
     </div>
-  </section>
+</section>
 
-  <section class="categories">
-    <div class="category"><img src="https://via.placeholder.com/200" alt="" /><span>Protein</span></div>
-    <div class="category"><img src="https://via.placeholder.com/200" alt="" /><span>Vitamins</span></div>
-    <div class="category"><img src="https://via.placeholder.com/200" alt="" /><span>Snacks</span></div>
-  </section>
+<!-- ABOUT SECTION WITH IMAGE GRID -->
+<section class="about-section">
+    <div class="about-images">
+        <img src="img/sauna_about.jpg" alt="">
+        <img src="img/hottub_about.jpeg" alt="">
+        <img src="img/glamp_about.png" alt="">
+        <img src="img/accessories_about.jpg" alt="">
+    </div>
 
-  <section class="products">
+    <div class="about-text">
+        <h2>Experience the Solstice Retreats Difference</h2>
+        <p>
+Solstice Retreats specializes in crafting exceptional barrel sauna kits, hot tubs, and luxurious glamping pods, offering an unparalleled outdoor experience to discerning clients across Europe and Scandinavia.<br><br>
+Our bespoke products, including outdoor barrel saunas, outdoor hot tubs, and glamping pods, are made from the finest Northern European pinewood, known for its durability, beauty, and natural charm. Each piece in our collection is hand-finished to ensure the highest standards of quality and craftsmanship.<br><br>
+We excel in creating the best barrel saunas, unique hot tubs, and custom glamping pods that cater to the specific needs and preferences of our clients. Whether you seek the delights of a real hot-rock Finnish sauna, the distinctive charm of an original hot tub, or the cozy elegance of a premium glamping pod, Solstice Retreats has the expertise to bring your vision to life.<br><br>
+Our products are available in a variety of sizes, designs, and configurations, making them a perfect fit for any requirement—from luxurious home enhancements to exclusive business ventures. Additionally, our barrel saunas and glamping pods for sale provide accessible ways to enjoy the luxury and relaxation we create.<br><br>
+Choose Solstice Retreats for your barrel outdoor sauna, hot tub, or glamping pod needs, and indulge in a world of unmatched relaxation, elegance, and craftsmanship. Serving clients in over 25 European countries, we take pride in creating one-of-a-kind products tailored to your unique requirements, sharing our passion for authentic outdoor wellness experiences.
+</p>
+
+    </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section class="products">
     <h2>Best Sellers</h2>
     <div class="product-grid">
-      <div class="product">
-        <img src="https://via.placeholder.com/250" />
-        <h3>Product 1</h3>
-        <p>€19.99</p>
-        <button class="addToCart" data-name="Product 1" data-price="19.99">Add to Cart</button>
-      </div>
-      <div class="product">
-        <img src="https://via.placeholder.com/250" />
-        <h3>Product 2</h3>
-        <p>€14.99</p>
-        <button class="addToCart" data-name="Product 2" data-price="14.99">Add to Cart</button>
-      </div>
+        <div class="4m Barrel Sauna">
+            <img src="img/4mbarrel_productview.png" alt="">
+            <h3>4m Barrel Sauna with 0.6m terrace and 1m changing room</h3>
+            <p>€6,000-€8,150</p>
+            <button class="add-to-cart" data-name="Product 1" data-price="19.99">Add to Cart</button>
+        </div>
+        <div class="Hot Tub with stainless steal heater">
+            <img src="img/hottub_productview.png" alt="">
+            <h3>Hot Tub with stainless steal heater</h3>
+            <p>€2,400.00-€4,735</p>
+            <button class="add-to-cart" data-name="Product 2" data-price="14.99">Add to Cart</button>
+        </div>
     </div>
-  </section>
+</section>
 
-  <div id="cartDrawer" class="cart-drawer">
+<!-- CART DRAWER -->
+<div id="cart-drawer" class="cart-drawer">
     <h2>Your Cart</h2>
-    <div id="cartItems"></div>
-    <p class="total">Total: €<span id="totalPrice">0.00</span></p>
-    <button id="closeCart">Close</button>
-  </div>
+    <div id="cart-items"></div>
+    <p class="total">Total: <span id="cart-total">€0.00</span></p>
+    <button id="clear-cart">Clear Cart</button>
+    <button id="close-cart">Close</button>
+</div>
 
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

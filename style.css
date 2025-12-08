@@ -1,69 +1,300 @@
+/* GENERAL */
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #fafafa;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #F7F2E8; /* nearly white w/ hint of beige */
 }
+
 .site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 25px;
-  background: #fff;
-  border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: #E6D8BA;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: nowrap;   /* prevents logo from dropping to a new line */
+}
+/* NEW ABOUT SECTION WITH IMAGE GRID */
+.about-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.about-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 50%;
+}
+
+.about-images img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.about-text {
+    width: 45%;
+    color: #333;
+}
+
+.about-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-images, .about-text {
+        width: 100%;
+    }
+}
+/* LOGO */
+.logo img {
+    height: 90px;     /* adjust size */
+    width: auto;
+    display: block;
+}
+
+/* Ensure it stays aligned left consistently */
+.logo {
+    display: flex;
+    align-items: center;
+}
+.main-nav {
+    margin-left: 20px; /* moves nav close to logo */
 }
 .main-nav ul {
-  display: flex;
-  gap: 20px;
-  list-style: none;
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+    position: relative;
+    font-weight: 500;
+}
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background: #333; /* underline color */
+    transition: width 0.3s ease;
+}
+.main-nav a:hover::after {
+    width: 100%;
+}
+.header-icons input {
+    padding: 5px 10px;
+}
+.header-icons button {
+    padding: 6px 12px;
+    margin-left: 10px;
+}
+
+/* HERO */
 .hero {
-  background: #111;
-  color: #fff;
-  text-align: center;
-  padding: 80px 20px;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
 }
 .btn {
-  background: #00c16e;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 5px;
-  text-decoration: none;
+    background: #00c16e;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
 }
+
+/* CATEGORIES */
 .categories {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
 }
 .category {
-  text-align: center;
+    text-align: center;
 }
+.category img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* PRODUCTS */
 .products {
-  padding: 40px;
+    padding: 40px;
 }
 .product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
+    display: flex;
+    gap: 20px;
 }
+
+.product-grid img {
+    height: 260px;
+    width: auto;        /* keeps natural aspect ratio */
+    border-radius: 10px;
+}
+
+
 .product {
-  background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  text-align: center;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.product button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #00c16e;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CART DRAWER */
 .cart-drawer {
-  position: fixed;
-  right: -400px;
-  top: 0;
-  width: 350px;
-  height: 100%;
-  background: #fff;
-  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
-  padding: 20px;
-  transition: right 0.3s;
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+    padding: 20px;
+    transition: right 0.3s ease;
+    z-index: 999;
 }
 .cart-drawer.open {
-  right: 0;
+    right: 0;
 }
+.cart-drawer h2 {
+    margin-top: 0;
+}
+.cart-drawer button {
+    padding: 6px 12px;
+    margin-top: 10px;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+.cart-controls button {
+    margin: 0 4px;
+    padding: 2px 6px;
+}
+/* CART ICON */
+.cart-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 10px;
+    transition: filter 0.25s ease;
+}
+
+.cart-icon img {
+    height: 60px;   /* adjust size */
+    width: auto;
+    display: block;
+    transition: transform 0.25s ease;
+}
+.cart-icon:hover img {
+    transform: scale(1.15);
+}
+
+.cart-icon:hover {
+    filter: drop-shadow(0 0 6px rgba(0,0,0,0.4));
+}
+/* HERO SLIDER */
+.hero-slider {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-slider .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    /* use a CSS variable for scale so class toggle animates it reliably */
+    --ks-scale: 1.25;
+    transform: scale(var(--ks-scale));
+    transition:
+        opacity 1.5s ease-in-out,
+        transform 5s ease-in-out;  /* smooth zoom */
+    will-change: transform, opacity;
+}
+
+.hero-slider .slide.active {
+    opacity: 1;
+    --ks-scale: 1;   /* toggling this variable will animate transform */
+}
+
+
+
+.hero-text {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 10px black;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+
+/* TOAST (added by JS) */
+/* styled dynamically in script.js */
